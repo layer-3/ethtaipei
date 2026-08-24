@@ -24,7 +24,7 @@ export const UserInfoCard: React.FC<IUserInfoCard> = ({ onLogOut }) => {
     const { balances, assets, assetsLoading, balancesLoading } = useSnapshot(AssetsStore.state);
     const [copiedAddress, setCopiedAddress] = useState<string>();
 
-    const svgString = toSvg(walletAddress, 36);
+    const avatarSrc = `data:image/svg+xml;utf8,${encodeURIComponent(toSvg(walletAddress, 36))}`;
 
     useEffect(() => {
         if (!copiedAddress) {
@@ -97,9 +97,13 @@ export const UserInfoCard: React.FC<IUserInfoCard> = ({ onLogOut }) => {
                 <div className="w-full flex flex-col items-center justify-center gap-1">
                     <div className="relative">
                         <UserIconBackground />
-                        <div
+                        <Image
                             className="cr-leaderboard-image absolute top-[6px] left-[7px]"
-                            dangerouslySetInnerHTML={{ __html: svgString }}
+                            src={avatarSrc}
+                            alt="Wallet identicon"
+                            width={36}
+                            height={36}
+                            unoptimized
                         />
                     </div>
                     <div className="w-full flex items-center justify-center gap-3 pb-8 border-b border-neutral-control-color-40">
